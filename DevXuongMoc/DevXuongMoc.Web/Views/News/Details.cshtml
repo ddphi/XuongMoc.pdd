@@ -1,0 +1,25 @@
+@model ArticleViewModel
+@{ ViewData["Title"] = Model.Title; }
+@section Styles { <link rel="stylesheet" href="~/css/pages/news.css" asp-append-version="true" /> }
+<nav class="container crumbs" aria-label="Đường dẫn">
+    <a href="/">Trang chủ</a><span aria-hidden="true">›</span><a href="/tin-tuc">Tin tức</a>
+</nav>
+<div class="container paper article-layout">
+    <article class="article-detail">
+        <h1>@Model.Title</h1>
+        <div class="prose">@Model.Content</div>
+    </article>
+    @if (Model.Latest.Any())
+    {
+        <aside class="recent">
+            <h2>Bài viết mới</h2>
+            @foreach (var post in Model.Latest)
+            {
+                <a href="/tin-tuc/@post.Slug">
+                    <img src="@post.ThumbnailPath" alt="" loading="lazy" />
+                    <span>@post.Title</span>
+                </a>
+            }
+        </aside>
+    }
+</div>

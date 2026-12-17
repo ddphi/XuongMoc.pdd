@@ -1,0 +1,60 @@
+﻿@model DevXuongMoc.Web.ViewModels.CategoryProductsViewModel
+@{
+    var priceOptions = new (string Key, string Label)[]
+    {
+        ("under-5m", "Dưới 5 triệu"),
+        ("5m-10m", "5 - 10 triệu"),
+        ("10m-15m", "10 - 15 triệu"),
+        ("over-15m", "Trên 15 triệu")
+    };
+
+    var sortOptions = new (string Key, string Label)[]
+    {
+        ("newest", "Mới nhất"),
+        ("popular", "Phổ biến nhất"),
+        ("price-desc", "Giá cao đến thấp"),
+        ("price-asc", "Giá thấp đến cao")
+    };
+
+    var currentSortLabel = sortOptions.FirstOrDefault(s => s.Key == Model.SelectedSort).Label ?? "Mới nhất";
+}
+
+<div class="filter-bar" data-base-url="/san-pham/@Model.CategorySlug">
+    <div class="filter-bar__prices">
+        <span class="filter-bar__label">Chọn mức giá:</span>
+        <div class="filter-bar__options">
+            @foreach (var opt in priceOptions)
+            {
+                var isActive = Model.SelectedPrice == opt.Key;
+                <button type="button"
+                        class="price-chip @(isActive ? "is-active" : "")"
+                        data-price="@opt.Key"
+                        aria-pressed="@(isActive ? "true" : "false")">
+                    @opt.Label
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="sort-dropdown" id="sortDropdown">
+        <button type="button" class="sort-dropdown__trigger" id="sortTrigger" aria-expanded="false" aria-haspopup="listbox">
+            <span>Sắp xếp: <strong id="sortCurrentLabel">@currentSortLabel</strong></span>
+            <span class="sort-dropdown__arrow">▼</span>
+        </button>
+        <ul class="sort-dropdown__menu" id="sortMenu" role="listbox">
+            @foreach (var opt in sortOptions)
+            {
+                var isSelected = Model.SelectedSort == opt.Key;
+                <li role="option" aria-selected="@(isSelected ? "true" : "false")">
+                    <button type="button"
+                            class="sort-dropdown__item @(isSelected ? "is-selected" : "")"
+                            data-sort="@opt.Key"
+                            data-label="@opt.Label">
+                        <span>@opt.Label</span>
+                        <span class="sort-dropdown__check">@(isSelected ? "✓" : "")</span>
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+@model Dictionary<string, string>
+@{
+    ViewData["Title"] = "Giới thiệu";
+    var missions = new[] {
+        ("AboutSociety", "Với xã hội", "Hài hòa lợi ích doanh nghiệp với lợi ích xã hội, tích cực cùng cộng đồng xây dựng môi trường sống bền vững."),
+        ("AboutStaff", "Với nhân viên", "Xây dựng môi trường làm việc chuyên nghiệp, năng động, sáng tạo và nhân văn."),
+        ("AboutPartners", "Với đối tác", "Đề cao tinh thần hợp tác cùng phát triển, cam kết trở thành người đồng hành số một của các đối tác."),
+        ("AboutMarket", "Với thị trường", "Cung cấp các sản phẩm với chất lượng quốc tế và phù hợp với con người Việt Nam.")
+    };
+}
+@section Styles { <link rel="stylesheet" href="~/css/pages/company.css" asp-append-version="true" /> }
+<partial name="_PageBanner" model='@(("Giới thiệu", "/images/about/hero.jpg"))' />
+<div class="container paper raised about-page">
+    <section>
+        <h2 class="page-heading">Thành lập &amp; phát triển</h2>
+        <div class="history">
+            <img src="~/images/about/formation.jpg" alt="Góc phòng khách với tủ gỗ tự nhiên" />
+            <div class="prose">
+                @if (Model.TryGetValue("AboutHistory", out var history))
+                {
+                    @PageContent.Read(history).Html
+                }
+                else
+                {
+                    <p>Nội thất Hoàng Hoan được xây dựng từ tình yêu, niềm đam mê với nghề mộc và khao khát mang những sản phẩm nội thất đẹp đến với khách hàng.</p>
+                    <p>Từ một người thợ phụ rồi trở thành thợ mộc chính, người sáng lập Hoàng Hoan đã tự gây dựng một phân xưởng nhỏ. Theo thời gian, xưởng phát triển thành công ty thiết kế và thi công nội thất tại Hà Nội với sứ mệnh đem đến cho khách hàng không gian nội thất hoàn hảo.</p>
+                    <p>Hoàng Hoan luôn nỗ lực tạo ra những không gian đa dạng về màu sắc và phong cách, phù hợp với sở thích, lứa tuổi và phong thủy của từng khách hàng.</p>
+                }
+            </div>
+        </div>
+    </section>
+    <section class="vision">
+        <h2 class="page-heading">Tầm nhìn</h2>
+        <img src="~/images/about/vision.jpg" alt="Không gian sống với sofa và cây xanh" loading="lazy" />
+        <div class="prose">
+            @if (Model.TryGetValue("AboutVision", out var vision))
+            {
+                @PageContent.Read(vision).Html
+            }
+            else
+            {
+                <p>Chúng tôi luôn hướng đến việc tạo ra các sản phẩm nội thất trên triết lý tôn trọng và giữ gìn những gì tự nhiên đã ban tặng cho con người. Chúng tôi tìm tòi và ứng dụng công nghệ tiên tiến, hợp tác với các đối tác công nghệ hàng đầu thế giới, tìm kiếm và phát triển các vùng nguyên liệu tự nhiên trong và ngoài nước. Tất cả nhằm tạo ra các sản phẩm nội thất tự nhiên gần gũi với khách hàng Việt Nam.</p>
+            }
+        </div>
+    </section>
+    <section>
+        <h2 class="page-heading">Sứ mệnh</h2>
+        <div class="missions">
+            @for (var i = 0; i < missions.Length; i++)
+            {
+                var (key, title, description) = missions[i];
+                <div class="mission">
+                    <img src="/images/about/mission-@(i).png" alt="" loading="lazy" />
+                    <div>
+                        <h3>@title</h3>
+                        <div class="prose">@PageContent.Read(Model.GetValueOrDefault(key) ?? description).Html</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</div>

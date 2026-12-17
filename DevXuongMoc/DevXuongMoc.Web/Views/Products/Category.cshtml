@@ -1,0 +1,46 @@
+﻿@model DevXuongMoc.Web.ViewModels.CategoryProductsViewModel
+@{
+    ViewData["Title"] = Model.CategoryName;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/category.css" asp-append-version="true" />
+}
+
+@section Meta {
+    <script type="application/ld+json">
+        {
+          "@@context": "https://schema.org",
+          "@@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "/" },
+            { "@@type": "ListItem", "position": 2, "name": "Sản phẩm", "item": "/san-pham" },
+            { "@@type": "ListItem", "position": 3, "name": "@Model.CategoryName", "item": "/san-pham/@Model.CategorySlug" }
+          ]
+        }
+    </script>
+}
+
+<!-- 1. BANNER TĨNH ĐẦU TRANG -->
+<section class="category-banner" aria-label="@Model.CategoryName">
+    <img src="~/images/banner-sanpham.jpg" alt="@Model.CategoryName" />
+</section>
+
+<!-- 2. THANH LỌC GIÁ & SẮP XẾP + LƯỚI 12 SẢN PHẨM -->
+<section class="category-section">
+    <div class="container">
+        <partial name="_ProductFilter" model="Model" />
+
+        <div id="categoryResults"
+             data-price="@(Model.SelectedPrice ?? "")"
+             data-sort="@Model.SelectedSort"
+             data-page="@Model.CurrentPage">
+            <partial name="_CategoryProductList" model="Model" />
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/product-filter.js" asp-append-version="true" defer></script>
+}

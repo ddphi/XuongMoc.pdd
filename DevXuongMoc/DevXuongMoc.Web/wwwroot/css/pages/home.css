@@ -1,19 +1,21 @@
 ﻿/* 1. HERO BANNER */
 .home-hero {
     position: relative;
-    min-height: 620px;
+    min-height: clamp(560px,42.9vw,900px);
     background: url('/images/hero-home.jpg') center/cover no-repeat;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    padding-top: clamp(75px,6.5vw,128px);
     padding-bottom: 80px;
 }
 
 .home-hero__content {
-    max-width: 620px;
+    max-width: 920px;
+    text-wrap: balance;
 }
 
 .home-hero__title {
-    font-size: 34px;
+    font-size: clamp(32px,2.4vw,46px);
     font-weight: 800;
     color: var(--color-navy);
     line-height: 1.25;
@@ -21,7 +23,7 @@
 
 .home-hero__brand {
     display: block;
-    font-size: 34px;
+    font-size: clamp(32px,2.4vw,46px);
     font-weight: 800;
     color: var(--color-gold);
     margin-bottom: var(--space-2);
@@ -30,12 +32,12 @@
 .home-hero__desc {
     color: var(--color-ink);
     margin-bottom: var(--space-3);
-    max-width: 480px;
+    max-width: 552px;
 }
 
 /* 2. LƯỚI 8 DANH MỤC NỔI ĐÈ LÊN HERO */
 .home-categories {
-    margin-top: -80px;
+    margin-top: -60px;
     position: relative;
     z-index: 10;
 }
@@ -123,11 +125,11 @@
 }
 
 .carousel-btn--prev {
-    left: -18px;
+    left: -14px;
 }
 
 .carousel-btn--next {
-    right: -18px;
+    right: -14px;
 }
 
 /* 4. VỀ CHÚNG TÔI & TẠI SAO NÊN CHỌN */
@@ -233,7 +235,7 @@
 
 /* 5. TIN TỨC */
 .home-news {
-    background-color: #3a3531;
+    background-color: white;
     color: var(--color-surface);
     padding: var(--space-6) 0;
 }
@@ -306,7 +308,7 @@
 
 .news-small__excerpt {
     font-size: 13px;
-    color: #d6d6d6;
+    color: #555;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -474,4 +476,47 @@
     .why-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.site-footer, .home-quicklead { margin-top: 0; }
+.home-news .section-heading__title { color: var(--color-navy); }
+.news-featured__excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.news-small > div, .quicklead-form__input { min-width: 0; }
+.quicklead-form { width: 100%; }
+.quicklead-inner { position: relative; }
+.home-quicklead { padding-block: clamp(58px,5.3vw,104px); }
+.home-about, .home-news { padding-block: clamp(55px,5.5vw,106px); }
+.home-partners { padding-top: 12px; padding-bottom: clamp(55px,6vw,120px); }
+.home-hero .container, .home-news .container, .home-about .container, .home-featured .container { max-width: 1210px; }
+.home-categories .container { padding-inline: 0; width: calc(100% - 32px); }
+.category-item__icon { width: clamp(85px,8.6vw,165px); height: clamp(72px,6.8vw,132px); }
+@media (min-width: 993px) {
+    .home-hero .btn-primary { padding: 20px 33px; font-size: 19px; }
+    .category-box { gap: 66px 16px; padding-block: 48px; }
+    .home-featured { padding-top: clamp(55px,5.5vw,110px); }
+    .quicklead-inner { padding-left: clamp(220px,10.4vw,260px); }
+    .quicklead-chair { width: clamp(190px,17vw,365px); top: -36%; }
+}
+@media (max-width: 992px) {
+    .home-hero { background-position: 45% center; padding-top: 54px; }
+    .home-hero__content { max-width: 70%; }
+    .quicklead-inner { padding-left: 24px; align-items: center; }
+    .quicklead-text { text-align: center; }
+}
+@media (max-width: 640px) {
+    .home-hero { min-height: 570px; padding-top: 34px; background-position: 73% bottom; background-size: auto 58%; background-color: #e9e3dd; }
+    .home-hero::before { position: absolute; content: ""; inset: 0; background: linear-gradient(#eee9e4 42%,transparent 71%); }
+    .home-hero__content { position: relative; max-width: 100%; }
+    .home-hero__desc { font-size: 14px; }
+    .home-hero .btn-primary { font-size: 14px; }
+    .carousel-btn--prev { left: -12px; }
+    .carousel-btn--next { right: -12px; }
+    .quicklead-form__btn { padding: 12px 20px; }
+    .news-layout, .about-grid { grid-template-columns: minmax(0,1fr); }
+    .news-small__thumb { width: 28%; }
+    .news-featured img { height: 345px; }
+    .news-featured__overlay { padding: 15px; }
+    .about-info p { text-align: left; }
+    .why-card { gap: 13px; padding: 15px; }
+    .partner-strip img { height: 48px; max-width: 112px; }
 }

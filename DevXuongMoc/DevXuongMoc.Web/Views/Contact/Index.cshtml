@@ -1,0 +1,32 @@
+@model ContactViewModel
+@{ ViewData["Title"] = "Liên hệ"; }
+@section Styles { <link rel="stylesheet" href="~/css/pages/company.css" asp-append-version="true" /> }
+<partial name="_PageBanner" model='@(("Liên hệ", "/images/contact-hero.jpg"))' />
+<div class="container paper raised contact-layout">
+    <img class="contact-photo" src="~/images/contact-room.jpg" alt="Phòng ngủ với nội thất gỗ sáng màu" />
+    <form asp-controller="Contact" asp-action="Index" method="post" id="contact-form" class="contact-form">
+        <h2>Liên hệ với chúng tôi</h2>
+        @if (TempData["ContactSuccess"] is string success)
+        {
+            <p class="contact-success" role="status">@success</p>
+        }
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <div>
+            <input asp-for="FullName" placeholder="Họ tên" aria-label="Họ tên" autocomplete="name" required maxlength="100" />
+            <span asp-validation-for="FullName"></span>
+        </div>
+        <div>
+            <input asp-for="Email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required maxlength="200" />
+            <span asp-validation-for="Email"></span>
+        </div>
+        <div>
+            <input asp-for="Phone" type="tel" placeholder="Số điện thoại" aria-label="Số điện thoại" autocomplete="tel" required maxlength="30" />
+            <span asp-validation-for="Phone"></span>
+        </div>
+        <div>
+            <textarea asp-for="Message" rows="1" placeholder="Nội dung" aria-label="Nội dung" required maxlength="1500"></textarea>
+            <span asp-validation-for="Message"></span>
+        </div>
+        <button class="btn-primary" type="submit">Gửi</button>
+    </form>
+</div>

@@ -1,0 +1,10 @@
+@model DevXuongMoc.Domain.Entities.Product
+<details class="mb-3">
+    <summary class="fw-bold">Nội dung các thẻ trên trang chi tiết sản phẩm</summary>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6"><label asp-for="Features">Đặc trưng</label><textarea asp-for="Features" rows="4" class="form-control"></textarea></div>
+        <div class="col-md-6"><label asp-for="Care">Bảo quản</label><textarea asp-for="Care" rows="4" class="form-control"></textarea></div>
+        <div class="col-md-6"><label asp-for="Warranty">Bảo hành</label><textarea asp-for="Warranty" rows="4" class="form-control"></textarea></div>
+        <div class="col-md-6"><label asp-for="Commitment">Cam kết</label><textarea asp-for="Commitment" rows="4" class="form-control"></textarea></div>
+    </div>
+</details>

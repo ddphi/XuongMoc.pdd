@@ -1,75 +1,94 @@
-﻿using DevXuongMoc.Infrastructure.Data;
+using DevXuongMoc.Infrastructure.Data;
+using DevXuongMoc.Web.Helpers;
 using DevXuongMoc.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace DevXuongMoc.Web.Controllers
+namespace DevXuongMoc.Web.Controllers;
+
+[Route("san-pham")]
+public class ProductsController(AppDbContext db) : Controller
 {
-    // [Route] giúp định nghĩa đường dẫn gốc cho toàn bộ Controller này
-    [Route("san-pham")]
-    public class ProductsController : Controller
+    [HttpGet("")]
+    public async Task<IActionResult> Index()
     {
-        private readonly AppDbContext _context;
-
-        public ProductsController(AppDbContext context)
-        {
-            _context = context;
-        }
-
-        // GET: /san-pham
-        [HttpGet("")]
-        public async Task<IActionResult> Index()
-        {
-            // 1. Lấy Banners
-            var banners = await _context.Banners
-                .Where(b => b.IsActive && b.Placement == 2
-                       && (b.StartsAt == null || b.StartsAt <= DateTime.Now)
-                       && (b.EndsAt == null || b.EndsAt >= DateTime.Now))
-                .Select(b => new BannerItemViewModel
-                {
-                    Id = b.Id,
-                    ImageUrl = b.ImagePath ?? "/images/banner-sanpham-1.jpg",
-                    LinkUrl = b.LinkUrl
-                })
-                .ToListAsync();
-
-            // 2. Lấy danh mục và 4 sản phẩm
-            var categories = await _context.Categories
-                .Where(c => c.IsVisible)
-                .Select(c => new CategoryProductBlockViewModel
-                {
-                    CategoryId = c.Id,
-                    CategoryName = c.Name,
-                    CategorySlug = c.Slug,
-                    Products = c.Products
-                        .Where(p => !p.IsDeleted && p.Status == 1)
-                        .Take(4)
-                        .Select(p => new ProductCardViewModel
-                        {
-                            Id = p.Id,
-                            Name = p.Name,
-                            Slug = p.Slug,
-                            CategorySlug = c.Slug,
-                            ThumbnailPath = p.ProductImages.Where(i => i.IsPrimary).Select(i => i.Path).FirstOrDefault()
-                                            ?? p.ProductImages.Select(i => i.Path).FirstOrDefault()
-                                            ?? "/images/no-image.png",
-                            AltText = p.Name,
-                            Rating = p.Rating,
-                            ShortSpec = p.ShortSpec,
-                            OriginalPrice = p.ProductVariants.Any() ? p.ProductVariants.Min(v => v.OriginalPrice) : 0,
-                            SalePrice = p.ProductVariants.Any() ? p.ProductVariants.Min(v => v.SalePrice) : 0
-                        }).ToList()
-                })
-                .ToListAsync();
-
-            // 3. Gộp vào ViewModel tổng
-            var model = new ProductOverviewViewModel
+        var now = DateTime.Now;
+        var banners = await db.Banners.AsNoTracking()
+            .Where(b => b.IsActive && b.Placement == 2 && (b.StartsAt == null || b.StartsAt <= now)
+                && (b.EndsAt == null || b.EndsAt >= now))
+            .OrderBy(b => b.Id)
+            .Select(b => new BannerItemViewModel
             {
-                Banners = banners,
-                CategoryBlocks = categories
-            };
+                Id = b.Id, ImageUrl = b.ImagePath ?? "/images/banner-sanpham.jpg", LinkUrl = b.LinkUrl
+            }).ToListAsync();
 
-            return View(model);
-        }
+        var categories = await db.Categories.AsNoTracking().Where(c => c.IsVisible)
+            .OrderBy(c => c.SortOrder).ThenBy(c => c.Id)
+            .Select(c => new CategoryProductBlockViewModel
+            {
+                CategoryId = c.Id, CategoryName = c.Name, CategorySlug = c.Slug,
+                Products = c.Products.AsQueryable().Where(p => !p.IsDeleted && p.Status == 1)
+                    .OrderByDescending(p => p.Id).Take(4).Select(ProductQuery.Card).ToList()
+            }).ToListAsync();
+        return View(new ProductOverviewViewModel { Banners = banners, CategoryBlocks = categories });
+    }
+
+    [HttpGet("{danhMuc}")]
+    public async Task<IActionResult> Category(string danhMuc, string? price, string sort = "newest", int page = 1)
+    {
+        var category = await db.Categories.AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Slug == danhMuc && c.IsVisible);
+        if (category == null) return NotFound();
+
+        const int pageSize = 12;
+        var cards = db.Products.Visible().Where(p => p.CategoryId == category.Id).Select(ProductQuery.Card);
+        cards = price switch
+        {
+            "under-5m" => cards.Where(p => p.SalePrice > 0 && p.SalePrice < 5_000_000),
+            "5m-10m" => cards.Where(p => p.SalePrice >= 5_000_000 && p.SalePrice <= 10_000_000),
+            "10m-15m" => cards.Where(p => p.SalePrice > 10_000_000 && p.SalePrice <= 15_000_000),
+            "over-15m" => cards.Where(p => p.SalePrice > 15_000_000),
+            _ => cards
+        };
+        cards = sort switch
+        {
+            "popular" => cards.OrderByDescending(p => p.ViewCount).ThenByDescending(p => p.Id),
+            "price-desc" => cards.OrderByDescending(p => p.SalePrice).ThenByDescending(p => p.Id),
+            "price-asc" => cards.OrderBy(p => p.SalePrice).ThenByDescending(p => p.Id),
+            _ => cards.OrderByDescending(p => p.Id)
+        };
+
+        var count = await cards.CountAsync();
+        var pages = (int)Math.Ceiling(count / (double)pageSize);
+        page = Math.Clamp(page, 1, Math.Max(1, pages));
+        var model = new CategoryProductsViewModel
+        {
+            CategoryId = category.Id, CategoryName = category.Name, CategorySlug = category.Slug,
+            SelectedPrice = price, SelectedSort = sort, CurrentPage = page, TotalPages = pages,
+            TotalItems = count, Products = await cards.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync()
+        };
+        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            return PartialView("_CategoryProductList", model);
+        return View(model);
+    }
+
+    [HttpGet("{danhMuc}/{slug}")]
+    public async Task<IActionResult> Details(string danhMuc, string slug)
+    {
+        var product = await db.Products.Visible().Include(p => p.Category)
+            .Include(p => p.ProductImages).Include(p => p.ProductVariants).AsSplitQuery()
+            .FirstOrDefaultAsync(p => p.Slug == slug && p.Category.Slug == danhMuc);
+        if (product == null) return NotFound();
+
+        await db.Products.Where(p => p.Id == product.Id)
+            .ExecuteUpdateAsync(set => set.SetProperty(p => p.ViewCount, p => p.ViewCount + 1));
+        var related = await db.Products.Visible()
+            .Where(p => p.CategoryId == product.CategoryId && p.Id != product.Id)
+            .OrderByDescending(p => p.ViewCount).ThenByDescending(p => p.Id)
+            .Take(4).Select(ProductQuery.Card).ToListAsync();
+
+        return View(new ProductDetailsViewModel(product,
+            product.ProductImages.OrderByDescending(i => i.IsPrimary).ThenBy(i => i.Id).ToList(),
+            product.ProductVariants.OrderByDescending(v => v.IsDefault).ThenBy(v => v.Id).ToList(), related));
     }
 }

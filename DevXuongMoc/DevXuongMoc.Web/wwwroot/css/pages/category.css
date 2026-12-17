@@ -1,0 +1,225 @@
+﻿/* Banner tĩnh */
+.category-banner {
+    width: 100%;
+    height: clamp(315px,28.125vw,570px);
+    overflow: hidden;
+    background-color: #dcdad7;
+}
+
+    .category-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left center;
+    }
+
+.category-section {
+    padding: var(--space-4) 0 var(--space-6);
+}
+
+/* Thanh lọc & sắp xếp */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.filter-bar__prices {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-bar__label {
+    font-weight: 700;
+    color: var(--color-navy);
+    font-size: 15px;
+}
+
+.filter-bar__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.price-chip {
+    background-color: var(--color-surface);
+    border: 1px solid #d6d6d6;
+    color: var(--color-ink);
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .price-chip:hover {
+        border-color: var(--color-gold);
+        color: var(--color-gold);
+    }
+
+    .price-chip.is-active {
+        background-color: var(--color-gold);
+        border-color: var(--color-gold);
+        color: var(--color-surface);
+        font-weight: 700;
+    }
+
+/* Dropdown sắp xếp */
+.sort-dropdown {
+    position: relative;
+}
+
+.sort-dropdown__trigger {
+    background-color: var(--color-surface);
+    border: 1px solid #d6d6d6;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--color-ink);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-dropdown__arrow {
+    font-size: 11px;
+    color: var(--color-navy);
+}
+
+.sort-dropdown__menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 210px;
+    background-color: var(--color-surface);
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    z-index: 20;
+}
+
+.sort-dropdown.is-open .sort-dropdown__menu {
+    display: block;
+}
+
+.sort-dropdown__item {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--color-ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .sort-dropdown__item:hover {
+        background-color: #f7f4ef;
+        color: var(--color-gold);
+    }
+
+    .sort-dropdown__item.is-selected {
+        font-weight: 700;
+        color: var(--color-navy);
+    }
+
+.sort-dropdown__check {
+    color: var(--color-gold);
+    font-weight: 700;
+}
+
+/* Thẻ trắng danh sách sản phẩm */
+.cat-panel {
+    background-color: var(--color-surface);
+    padding: var(--space-4);
+}
+
+.cat-panel__header {
+    margin-bottom: var(--space-3);
+}
+
+.cat-panel__title {
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-navy);
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+    .cat-panel__title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 135px;
+        height: 5px;
+        background-color: var(--color-gold);
+    }
+
+.product-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+    .product-grid-4 .product-card__thumb {
+        aspect-ratio: 1 / 1;
+    }
+
+/* Trạng thái rỗng (Mục 2.6) */
+.empty-state {
+    text-align: center;
+    padding: var(--space-6) var(--space-2);
+}
+
+.empty-state__text {
+    font-size: 18px;
+    color: #666666;
+    margin-bottom: var(--space-2);
+}
+
+/* Hiệu ứng đang tải khi fetch */
+#categoryResults.is-loading {
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+@media (max-width: 992px) {
+    .category-banner {
+        height: 260px;
+    }
+
+    .product-grid-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .category-banner {
+        height: 180px;
+    }
+
+    .cat-panel {
+        padding: var(--space-2);
+    }
+
+    .product-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-2);
+    }
+}

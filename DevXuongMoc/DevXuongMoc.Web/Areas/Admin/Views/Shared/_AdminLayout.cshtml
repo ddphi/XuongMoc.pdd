@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - DevXuongMoc Admin</title>
-    <!-- Dùng Bootstrap 5 qua CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Dùng Bootstrap và jQuery có sẵn trong dự án. -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
         body {
@@ -68,9 +68,12 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="/Admin/Contact/Index">
-                                liên hệ
+                                Liên hệ
                             </a>
                         </li>
+                        <li class="nav-item"><a class="nav-link" href="/Admin/Partner/Index">Đối tác</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Admin/ContentBlock/Index">Khối nội dung</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Admin/Banner/Index">Banner</a></li>
                     </ul>
                 </div>
             </nav>
@@ -93,7 +96,8 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

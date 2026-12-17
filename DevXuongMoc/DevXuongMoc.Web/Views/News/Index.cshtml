@@ -1,0 +1,23 @@
+@model NewsListViewModel
+@{ ViewData["Title"] = "Tin tức"; }
+@section Styles { <link rel="stylesheet" href="~/css/pages/news.css" asp-append-version="true" /> }
+<section class="container paper news-page">
+    <h1 class="page-heading">Tin tức</h1>
+    @if (Model.Articles.Count == 0)
+    {
+        <p class="no-content">Tin tức đang được cập nhật.</p>
+    }
+    <div class="news-grid">
+        @foreach (var article in Model.Articles)
+        {
+            <article class="story">
+                <a href="/tin-tuc/@article.Slug">
+                    <img src="@article.ThumbnailPath" alt="" loading="lazy" />
+                    <h2>@article.Title</h2>
+                </a>
+                <p>@article.Excerpt</p>
+            </article>
+        }
+    </div>
+    <partial name="_Pagination" model='@((Model.Page, Model.TotalPages, "/tin-tuc", (string?)null, "newest"))' />
+</section>

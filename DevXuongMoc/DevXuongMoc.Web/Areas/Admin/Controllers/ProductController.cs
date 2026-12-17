@@ -72,7 +72,7 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
                 ModelState.AddModelError("Slug", "Đường dẫn (Slug) này đã tồn tại!");
             }
 
-            if (product.Status == 0) product.Status = 1;
+
 
             if (ModelState.IsValid)
             {
@@ -160,8 +160,13 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
                 try
                 {
                     product.UpdatedAt = DateTime.Now;
-                    _context.Entry(product).Property(x => x.CreatedAt).IsModified = false;
                     _context.Update(product);
+                    var entry = _context.Entry(product);
+                    entry.Property(x => x.CreatedAt).IsModified = false;
+                    entry.Property(x => x.CreatedBy).IsModified = false;
+                    entry.Property(x => x.Rating).IsModified = false;
+                    entry.Property(x => x.ViewCount).IsModified = false;
+                    entry.Property(x => x.IsDeleted).IsModified = false;
                     if (ImageFiles != null && ImageFiles.Count > 0)
                     {
                         string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "products");

@@ -9,7 +9,7 @@ public class ProductOverviewViewModel
 public class BannerItemViewModel
 {
     public int Id { get; set; }
-    public string ImageUrl { get; set; } = "/images/banner-sanpham-1.jpg";
+    public string ImageUrl { get; set; } = "/images/banner-sanpham.jpg";
     public string? LinkUrl { get; set; }
 }
 

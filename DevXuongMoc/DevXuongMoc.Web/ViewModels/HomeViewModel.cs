@@ -12,7 +12,7 @@ public class CategoryItemViewModel
 {
     public string Name { get; set; } = string.Empty;
     public string Slug { get; set; } = string.Empty;
-    public string IconPath { get; set; } = "/images/icons/default.png";
+    public string IconPath { get; set; } = "/images/icons/cat-default.png";
 }
 
 public class NewsCardViewModel
@@ -20,11 +20,12 @@ public class NewsCardViewModel
     public string Title { get; set; } = string.Empty;
     public string Slug { get; set; } = string.Empty;
     public string Excerpt { get; set; } = string.Empty;
-    public string ThumbnailPath { get; set; } = "/images/news-default.jpg";
+    public string ThumbnailPath { get; set; } = "/images/news/1.jpg";
 }
 
 public class PartnerItemViewModel
 {
     public string Name { get; set; } = string.Empty;
     public string LogoPath { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
 }

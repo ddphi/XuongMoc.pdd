@@ -1,0 +1,23 @@
+@model List<PartnerItemViewModel>
+@{ ViewData["Title"] = "Đối tác"; }
+@section Styles { <link rel="stylesheet" href="~/css/pages/company.css" asp-append-version="true" /> }
+<partial name="_PageBanner" model='@(("Đối tác", "/images/partners/hero.jpg"))' />
+<div class="container paper raised partners-page">
+    @if (Model.Count == 0)
+    {
+        <p class="no-content">Danh sách đối tác đang được cập nhật.</p>
+    }
+    @foreach (var partner in Model)
+    {
+        <article class="partner-row">
+            @if (!string.IsNullOrWhiteSpace(partner.LogoPath))
+            {
+                <img src="@partner.LogoPath" alt="@partner.Name" loading="lazy" />
+            }
+            <div>
+                <h2>@partner.Name</h2>
+                <div class="prose">@PageContent.Read(partner.Description).Html</div>
+            </div>
+        </article>
+    }
+</div>

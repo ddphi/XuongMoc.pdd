@@ -1,6 +1,6 @@
 ﻿@model DevXuongMoc.Web.ViewModels.HomeViewModel
 @{
-    ViewData["Title"] = "Nội thất Hoàng Hoan - Nội thất gỗ cao cấp";
+    ViewData["Title"] = "Nội thất gỗ cao cấp";
 }
 
 @section Styles {
@@ -38,6 +38,8 @@
 </section>
 
 <!-- 2. LƯỚI 8 DANH MỤC -->
+@if (Model.Categories.Any())
+{
 <section class="home-categories" aria-label="Danh mục sản phẩm">
     <div class="container">
         <div class="category-box">
@@ -51,8 +53,11 @@
         </div>
     </div>
 </section>
+}
 
 <!-- 3. CAROUSEL SẢN PHẨM NỔI BẬT -->
+@if (Model.FeaturedProducts.Any())
+{
 <section class="home-featured">
     <div class="container">
         <div class="section-heading">
@@ -71,6 +76,7 @@
         </div>
     </div>
 </section>
+}
 
 <!-- 4. VỀ CHÚNG TÔI & TẠI SAO NÊN CHỌN -->
 <section class="home-about">
@@ -143,18 +149,19 @@
 </section>
 
 <!-- 5. TIN TỨC -->
+@if (Model.LatestNews.Any())
+{
 <section class="home-news">
     <div class="container">
         <div class="section-heading section-heading--light">
             <h2 class="section-heading__title">Tin tức</h2>
         </div>
 
-        @if (Model.LatestNews.Any())
-        {
+        @{
             var mainPost = Model.LatestNews.First();
             var sidePosts = Model.LatestNews.Skip(1).Take(3);
-
-            <div class="news-layout">
+        }
+        <div class="news-layout">
                 <a href="/tin-tuc/@mainPost.Slug" class="news-featured">
                     <img src="@mainPost.ThumbnailPath" alt="@mainPost.Title" />
                     <div class="news-featured__overlay">
@@ -179,11 +186,13 @@
                     </div>
                 </div>
             </div>
-        }
     </div>
 </section>
+}
 
 <!-- 6. ĐỐI TÁC -->
+@if (Model.Partners.Any())
+{
 <section class="home-partners">
     <div class="container">
         <div class="section-heading">
@@ -192,11 +201,12 @@
         <div class="partner-strip">
             @foreach (var partner in Model.Partners)
             {
-                <img src="@partner.LogoPath" alt="@partner.Name" />
+                <a href="/doi-tac"><img src="@partner.LogoPath" alt="@partner.Name" /></a>
             }
         </div>
     </div>
 </section>
+}
 
 <!-- 7. FORM TƯ VẤN NHANH -->
 <section class="home-quicklead">
@@ -211,7 +221,7 @@
             @Html.AntiForgeryToken()
             <label for="quickContactInput">Thông tin liên hệ</label>
             <div class="quicklead-form__row">
-                <input type="text" id="quickContactInput" name="contactInfo" required
+                <input type="text" id="quickContactInput" name="contactInfo" maxlength="200" required
                        placeholder="Email/Số điện thoại" class="quicklead-form__input" />
                 <button type="submit" class="quicklead-form__btn">Gửi</button>
             </div>

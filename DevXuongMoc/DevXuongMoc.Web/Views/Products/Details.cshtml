@@ -1,0 +1,98 @@
+@model ProductDetailsViewModel
+@{
+    var product = Model.Product;
+    ViewData["Title"] = product.Name;
+    var main = Model.Images.FirstOrDefault();
+    var selected = Model.Variants.FirstOrDefault();
+    var warranty = product.WarrantyMonths > 0 ? $"Bảo hành sản phẩm lên tới {product.WarrantyMonths} tháng" : "";
+    var sections = new (string Title, string? Body)[] {
+        ("Đặc trưng", product.Features ?? product.ShortDescription),
+        ("Thông số", product.Spec ?? product.ShortSpec),
+        ("Bảo quản", product.Care),
+        ("Bảo hành", product.Warranty ?? warranty),
+        ("Cam kết", product.Commitment)
+    };
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/product-details.css" asp-append-version="true" />
+}
+<nav class="container crumbs" aria-label="Đường dẫn">
+    <a href="/">Trang chủ</a><span aria-hidden="true">›</span>
+    <a href="/san-pham/@product.Category.Slug">@product.Category.Name</a><span aria-hidden="true">›</span>
+    <span aria-current="page">@product.Name</span>
+</nav>
+<article class="container paper item-page">
+    <h1>@product.Name</h1>
+    <div class="item-layout">
+        <div class="gallery">
+            <div class="gallery-main">
+                <img id="mainImage" src="@(main?.Path ?? "/images/no-image.png")" alt="@(main?.AltText ?? product.Name)" />
+                @if (Model.Images.Count > 1)
+                {
+                    <button type="button" class="gallery-prev" aria-label="Ảnh trước"></button>
+                    <button type="button" class="gallery-next" aria-label="Ảnh tiếp theo"></button>
+                }
+            </div>
+            @if (Model.Images.Count > 1)
+            {
+                <div class="gallery-thumbs">
+                    @for (int i = 0; i < Model.Images.Count; i++)
+                    {
+                        var image = Model.Images[i];
+                        <button type="button" aria-label="Xem ảnh @(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")">
+                            <img src="@image.Path" alt="@image.AltText" />
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+        <div class="item-options">
+            @if (Model.Variants.Any())
+            {
+                <h2>Chất liệu</h2>
+                <div class="materials">
+                    @foreach (var variant in Model.Variants)
+                    {
+                        <button type="button" aria-pressed="@(variant == selected ? "true" : "false")"
+                                data-old="@(variant.OriginalPrice > variant.SalePrice && variant.SalePrice > 0 ? PageContent.Money(variant.OriginalPrice) : "")"
+                                data-sale="@(variant.SalePrice > 0 ? PageContent.Money(variant.SalePrice) : "")">@variant.MaterialName</button>
+                    }
+                </div>
+            }
+            <div class="item-price" aria-live="polite">
+                <del id="priceOld">@(selected?.SalePrice > 0 && selected.OriginalPrice > selected.SalePrice ? PageContent.Money(selected.OriginalPrice) : "")</del>
+                <span id="priceSale">@(selected?.SalePrice > 0 ? PageContent.Money(selected.SalePrice) : "")</span>
+                <a id="askPrice" href="/lien-he" hidden="@(selected?.SalePrice > 0)">Liên hệ báo giá</a>
+            </div>
+            @if (warranty.Length > 0)
+            {
+                <div class="warranty"><img src="~/images/icons/warranty.png" alt="" />@warranty</div>
+            }
+        </div>
+    </div>
+    <div class="info-tabs" role="tablist" aria-label="Thông tin sản phẩm">
+        @for (var i = 0; i < sections.Length; i++)
+        {
+            <button type="button" role="tab" id="info-@i" aria-controls="panel-@i" aria-selected="@(i == 0 ? "true" : "false")" tabindex="@(i == 0 ? 0 : -1)">@sections[i].Title</button>
+        }
+    </div>
+    @for (var i = 0; i < sections.Length; i++)
+    {
+        var info = sections[i].Body;
+        <div class="prose item-info" role="tabpanel" id="panel-@i" aria-labelledby="info-@i" hidden="@(i != 0)">@PageContent.Read(string.IsNullOrWhiteSpace(info) ? "Thông tin đang được cập nhật." : info).Html</div>
+    }
+</article>
+@if (Model.Related.Count > 0)
+{
+    <section class="container paper related">
+        <h2 class="page-heading">Sản phẩm tương tự</h2>
+        <div class="related-grid">
+            @foreach (var item in Model.Related)
+            {
+                <partial name="_ProductCard" model="item" />
+            }
+        </div>
+    </section>
+}
+@section Scripts { <script src="~/js/product-details.js" asp-append-version="true" defer></script> }

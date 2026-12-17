@@ -1,3 +1,4 @@
+using DevXuongMoc.Web.Helpers;
 using DevXuongMoc.Infrastructure.Data;
 using DevXuongMoc.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -30,51 +31,10 @@ public class HomeController : Controller
             })
             .ToListAsync();
 
-        var featuredProducts = await _context.Products
-            .AsNoTracking()
-            .Where(p => !p.IsDeleted && p.IsFeatured && p.Status == 1)
-            .OrderByDescending(p => p.Id)
-            .Take(8)
-            .Select(p => new ProductCardViewModel
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Slug = p.Slug,
-                CategorySlug = p.Category.Slug,
-                ShortSpec = p.ShortSpec,
-                Rating = p.Rating,
-                ThumbnailPath = p.ProductImages
-                    .OrderByDescending(i => i.IsPrimary)
-                    .Select(i => i.Path)
-                    .FirstOrDefault() ?? "/images/no-image.png",
-                AltText = p.ProductImages
-                    .OrderByDescending(i => i.IsPrimary)
-                    .Select(i => i.AltText)
-                    .FirstOrDefault() ?? p.Name,
-                OriginalPrice = p.ProductVariants
-                    .OrderByDescending(v => v.IsDefault)
-                    .Select(v => v.OriginalPrice)
-                    .FirstOrDefault(),
-                SalePrice = p.ProductVariants
-                    .OrderByDescending(v => v.IsDefault)
-                    .Select(v => v.SalePrice)
-                    .FirstOrDefault()
-            })
-            .ToListAsync();
+        var featuredProducts = await _context.Products.Visible().Where(p => p.IsFeatured)
+            .OrderByDescending(p => p.Id).Take(8).Select(ProductQuery.Card).ToListAsync();
 
-        var latestNews = await _context.Articles
-            .AsNoTracking()
-            .Where(a => a.Status == 1)
-            .OrderByDescending(a => a.PublishedAt ?? a.CreatedAt)
-            .Take(4)
-            .Select(a => new NewsCardViewModel
-            {
-                Title = a.Title,
-                Slug = a.Slug,
-                Excerpt = a.Title,
-                ThumbnailPath = "/images/news-default.jpg"
-            })
-            .ToListAsync();
+        var latestNews = await _context.Articles.Published().Take(4).CardsAsync();
 
         var partners = await _context.Partners
             .AsNoTracking()
@@ -84,7 +44,7 @@ public class HomeController : Controller
             .Select(p => new PartnerItemViewModel
             {
                 Name = p.Name,
-                LogoPath = p.LogoPath ?? "/images/partner-default.png"
+                LogoPath = p.LogoPath ?? "/images/logo.png"
             })
             .ToListAsync();
 
@@ -98,4 +58,8 @@ public class HomeController : Controller
 
         return View(vm);
     }
+
+    [Route("Home/Error")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult Error() => View(new Models.ErrorViewModel { RequestId = HttpContext.TraceIdentifier });
 }

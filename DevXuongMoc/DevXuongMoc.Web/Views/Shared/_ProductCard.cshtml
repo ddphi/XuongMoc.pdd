@@ -26,9 +26,9 @@
             {
                 @if (Model.OriginalPrice > Model.SalePrice)
                 {
-                    <span class="product-card__price-old">@Model.OriginalPrice.ToString("N0") VNĐ</span>
+                    <span class="product-card__price-old">@PageContent.Money(Model.OriginalPrice)</span>
                 }
-                <span class="product-card__price-sale">@Model.SalePrice.ToString("N0") VNĐ</span>
+                <span class="product-card__price-sale">@PageContent.Money(Model.SalePrice)</span>
             }
             else
             {

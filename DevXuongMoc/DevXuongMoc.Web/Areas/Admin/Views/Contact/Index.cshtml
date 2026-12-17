@@ -57,7 +57,7 @@
                         <span>Tư vấn</span>
                     }
                 </td>
-                <td>@(item.Message.Length > 50 ? item.Message.Substring(0, 50) + "..." : item.Message)</td>
+                <td>@(item.Message?.Length > 50 ? item.Message.Substring(0, 50) + "..." : item.Message)</td>
                 <td>@(item.Product != null ? item.Product.Name : "-")</td>
                 <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
                 <td>

@@ -1,0 +1,36 @@
+.news-page { margin-top: clamp(32px,3.3vw,64px); padding-block: 40px; }
+.news-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 40px; }
+.story img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.story h2 { font-size: 18px; letter-spacing: .02em; line-height: 1.25; margin: 22px 0 14px; }
+.story h2, .article-detail h1 { color: var(--color-gold); text-transform: uppercase; }
+.story a:hover h2, .prose a:hover { color: var(--color-navy); }
+.story p { font-size: 14px; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.article-layout { display: flex; align-items: flex-start; gap: 5.6%; padding-block: clamp(26px,2.1vw,40px) 66px; }
+.article-detail { min-width: 0; flex: 1; }
+.article-detail h1 { font-size: clamp(21px,1.4vw,25px); line-height: 1.25; margin-bottom: 30px; }
+.article-detail .prose { font-size: 17px; line-height: 1.45; }
+.article-detail .prose img { width: 100%; margin-top: 32px; }
+.recent { flex: 0 0 26.6%; color: var(--color-navy); text-transform: uppercase; }
+.recent h2 { font-size: 18px; font-weight: 500; margin-bottom: 34px; }
+.recent h2::after { content: ""; display: block; width: 68px; height: 3px; background: var(--color-gold); margin-top: 4px; }
+.recent a { display: grid; grid-template-columns: 38% 1fr; gap: 9%; font-size: 15px; line-height: 1.3; }
+.recent a + a { margin-top: 30px; }
+.recent a:hover { color: var(--color-gold-dark); }
+.recent img { aspect-ratio: 1; width: 100%; object-fit: cover; }
+@media (max-width: 1000px) {
+    .news-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 22px; }
+    .recent { flex-basis: 33%; }
+    .recent a { grid-template-columns: 32% 1fr; gap: 5%; font-size: 13px; }
+}
+@media (max-width: 760px) {
+    .article-layout { display: block; padding-bottom: 32px; }
+    .recent { margin-top: 40px; }
+    .recent a { grid-template-columns: 83px 1fr; font-size: 15px; }
+    .recent h2, .article-detail h1 { margin-bottom: 20px; }
+    .recent a + a { margin-top: 14px; }
+}
+@media (max-width: 560px) {
+    .news-grid { grid-template-columns: minmax(0,1fr); }
+    .story h2 { margin: 16px 0 8px; }
+    .story p { font-size: 15px; line-height: 1.5; }
+}
