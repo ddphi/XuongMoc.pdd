@@ -1,30 +1,15 @@
-﻿@{
-    ViewData["Title"] = "DashBoard";
+﻿@model IReadOnlyDictionary<string, int>
+@{
+    ViewData["Title"] = "Dashboard";
 }
-
-<div class="row">
-    <div class="col-md-4">
-        <div class="card text-bg-success mb-3">
-            <div class="card-body">
-                <h5 class="card-title">Sản phẩm</h5>
-                <p class="card-text fs-3">32</p>
-            </div>
+<div class="row g-3">
+    @foreach (var card in Model)
+    {
+        <div class="col-md-4">
+            <section class="card card-body border-start border-primary border-2">
+                <h2 class="h6">@card.Key</h2>
+                <p class="fs-3 mb-0">@card.Value</p>
+            </section>
         </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-bg-info mb-3">
-            <div class="card-body">
-                <h5 class="card-title">Danh mục</h5>
-                <p class="card-text fs-3">8</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-bg-warning mb-3">
-            <div class="card-body">
-                <h5 class="card-title">Bài viết</h5>
-                <p class="card-text fs-3">9</p>
-            </div>
-        </div>
-    </div>
+    }
 </div>

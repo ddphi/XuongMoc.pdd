@@ -1,0 +1,36 @@
+﻿@model IReadOnlyList<StaffRow>
+@{
+    ViewData["Title"] = "Người dùng và vai trò";
+}
+@if (TempData["StaffOk"] is string notice)
+{
+    <p class="alert alert-success">@notice</p>
+}
+<a class="btn btn-primary mb-3" asp-action="Create">Thêm tài khoản</a>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.RoleName</td>
+                    @if (!StaffAccess.ValidRole(u.RoleName))
+                    {
+                        <td colspan="2">Dữ liệu cũ, chưa cấp quyền đăng nhập</td>
+                    }
+                    else
+                    {
+                        <td>
+                            @(!u.IsActive ? "Vô hiệu hóa" : u.LockoutEnd > DateTimeOffset.UtcNow ? "Tạm khóa" :
+                                                u.Pending ? "Phải đổi mật khẩu" : "Hoạt động")
+                </td>
+                <td><a asp-action="Edit" asp-route-id="@u.Id">Chỉnh sửa</a></td>
+                                }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

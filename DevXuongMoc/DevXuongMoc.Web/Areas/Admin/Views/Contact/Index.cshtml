@@ -14,10 +14,7 @@
         <a asp-area="Admin" asp-action="Index" asp-route-status="3" class="btn btn-outline-danger @(currentStatus == 3 ? "active" : "")">Spam</a>
     </div>
 
-    <!-- Nút giả lập dữ liệu để test -->
-    <form asp-area="Admin" asp-action="FakeData" method="post" class="d-inline">
-        <button type="submit" class="btn btn-sm btn-info text-white"><i class="bi bi-magic"></i> Tạo dữ liệu mẫu</button>
-    </form>
+
 </div>
 
 <table class="table table-bordered table-hover align-middle">

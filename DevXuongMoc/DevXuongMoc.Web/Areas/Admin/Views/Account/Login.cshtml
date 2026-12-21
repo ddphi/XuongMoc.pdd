@@ -1,0 +1,32 @@
+﻿@model LoginForm
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Đăng nhập quản trị | DevXuongMoc</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <main class="container min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="card shadow-sm p-4 w-100" style="max-width:26rem">
+            <p class="text-secondary small mb-2">DEVXUONGMOC</p>
+            <h1 class="h4 mb-4">Đăng nhập quản trị</h1>
+            <form method="post" asp-area="Admin" asp-controller="Account" asp-action="Login">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div class="text-danger" role="alert" asp-validation-summary="All"></div>
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control mb-3" type="email" maxlength="254" required autocomplete="username" />
+                <label asp-for="Password" class="form-label">Mật khẩu</label>
+                <input asp-for="Password" class="form-control mb-4" type="password" maxlength="128" required autocomplete="current-password" />
+                <button class="btn btn-dark w-100" type="submit">Đăng nhập</button>
+            </form>
+            <a class="mt-3 text-center" href="~/">Về trang chủ</a>
+        </div>
+    </main>
+</body>
+</html>

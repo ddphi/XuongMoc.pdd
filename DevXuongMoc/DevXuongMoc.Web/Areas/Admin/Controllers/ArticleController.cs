@@ -51,6 +51,7 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
             if (ModelState.IsValid)
             {
                 article.CreatedAt = DateTime.Now;
+                article.AuthorId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
                 article.IsDeleted = false;
 
                 _context.Add(article);
@@ -90,8 +91,9 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
                 try
                 {
                     article.UpdatedAt = DateTime.Now;
-                    _context.Entry(article).Property(x => x.CreatedAt).IsModified = false;
                     _context.Update(article);
+                    _context.Entry(article).Property(x => x.CreatedAt).IsModified = false;
+                    _context.Entry(article).Property(x => x.AuthorId).IsModified = false;
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)

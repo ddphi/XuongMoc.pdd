@@ -70,33 +70,15 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
                 {
                     ContactRequestId = contactId,
                     Content = content,
-                    IsSystem = false, // Ghi chú do Admin nhập
+                    IsSystem = false,
                     CreatedAt = DateTime.Now,
-                    CreatedBy = "Admin"
+                    CreatedBy = User.Identity?.Name
                 };
                 _context.ContactNotes.Add(note);
                 await _context.SaveChangesAsync();
                 TempData["Success"] = "Đã thêm ghi chú!";
             }
             return RedirectToAction(nameof(Details), new { id = contactId });
-        }
-
-        // gia lap du lieu
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> FakeData()
-        {
-            var fakeContact = new ContactRequest
-            {
-                Type = 0,
-                Status = 0,
-                Message = "Tôi muốn hỏi....",
-                IpAddress = "127.0.0.1",
-                CreatedAt = DateTime.Now
-            };
-            _context.ContactRequests.Add(fakeContact);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -55,7 +55,7 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
         // POST: Thêm mới
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Product product, List<IFormFile> ImageFiles)
+        public async Task<IActionResult> Create([Bind("Id,CategoryId,Name,Slug,ShortDescription,ShortSpec,Spec,Care,Warranty,Commitment,Features,WarrantyMonths,Status,IsFeatured")] Product product, List<IFormFile> ImageFiles)
         {
             ModelState.Remove("Category");
             ModelState.Remove("Slug");
@@ -141,7 +141,7 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
         // POST: Chỉnh sửa
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Product product, List<IFormFile> ImageFiles)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,CategoryId,Name,Slug,ShortDescription,ShortSpec,Spec,Care,Warranty,Commitment,Features,WarrantyMonths,Status,IsFeatured")] Product product, List<IFormFile> ImageFiles)
         {
             if (id != product.Id) return NotFound();
 
@@ -237,7 +237,8 @@ namespace DevXuongMoc.Web.Areas.Admin.Controllers
         }
         //delete variant
 
-        // GET: Admin/Product/DeleteImage/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteImage(int id)
         {
             var image = await _context.ProductImages.FindAsync(id);

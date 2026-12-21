@@ -1,3 +1,3 @@
 git add .
-git commit -m "Update code"
+git commit -m "dangnhap,phanquyen"
 git push
